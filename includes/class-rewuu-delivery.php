@@ -85,7 +85,7 @@ final class Rewuu_WC_Delivery {
 			self::log(
 				sprintf(
 					/* translators: %d: order ID. */
-					__( 'Order %d was not sent because the Rewuu delivery URL or signing secret is missing.', 'rewuu-feedback-forms' ),
+					__( 'Order %d was not sent because the Rewuu delivery URL or signing secret is missing.', 'rewuu-feedback-forms-for-woocommerce' ),
 					$order_id
 				),
 				'error'
@@ -119,7 +119,7 @@ final class Rewuu_WC_Delivery {
 			self::log(
 				sprintf(
 					/* translators: %d: order ID. */
-					__( 'Order %d was not sent because its event could not be encoded.', 'rewuu-feedback-forms' ),
+					__( 'Order %d was not sent because its event could not be encoded.', 'rewuu-feedback-forms-for-woocommerce' ),
 					$order_id
 				),
 				'error'
@@ -166,7 +166,7 @@ final class Rewuu_WC_Delivery {
 			self::log(
 				sprintf(
 					/* translators: 1: order ID, 2: error message. */
-					__( 'Order %1$d could not be sent to Rewuu: %2$s', 'rewuu-feedback-forms' ),
+					__( 'Order %1$d could not be sent to Rewuu: %2$s', 'rewuu-feedback-forms-for-woocommerce' ),
 					$order_id,
 					$response->get_error_message()
 				),
@@ -190,7 +190,7 @@ final class Rewuu_WC_Delivery {
 			self::log(
 				sprintf(
 					/* translators: 1: order ID, 2: HTTP status code. */
-					__( 'Order %1$d was delivered to Rewuu (HTTP %2$d).', 'rewuu-feedback-forms' ),
+					__( 'Order %1$d was delivered to Rewuu (HTTP %2$d).', 'rewuu-feedback-forms-for-woocommerce' ),
 					$order_id,
 					$code
 				),
@@ -305,31 +305,31 @@ final class Rewuu_WC_Delivery {
 	private static function message_for_code( $code, $order_id ) {
 		switch ( $code ) {
 			case 401:
-				$reason = __( 'the signing secret does not match the app address in Rewuu', 'rewuu-feedback-forms' );
+				$reason = __( 'the signing secret does not match the app address in Rewuu', 'rewuu-feedback-forms-for-woocommerce' );
 				break;
 			case 404:
-				$reason = __( 'the delivery URL is not a live app address', 'rewuu-feedback-forms' );
+				$reason = __( 'the delivery URL is not a live app address', 'rewuu-feedback-forms-for-woocommerce' );
 				break;
 			case 413:
-				$reason = __( 'the event was too large', 'rewuu-feedback-forms' );
+				$reason = __( 'the event was too large', 'rewuu-feedback-forms-for-woocommerce' );
 				break;
 			case 415:
-				$reason = __( 'the event was not accepted as JSON', 'rewuu-feedback-forms' );
+				$reason = __( 'the event was not accepted as JSON', 'rewuu-feedback-forms-for-woocommerce' );
 				break;
 			case 429:
-				$reason = __( 'the app address is receiving too many events', 'rewuu-feedback-forms' );
+				$reason = __( 'the app address is receiving too many events', 'rewuu-feedback-forms-for-woocommerce' );
 				break;
 			case 503:
-				$reason = __( 'Rewuu is temporarily unavailable', 'rewuu-feedback-forms' );
+				$reason = __( 'Rewuu is temporarily unavailable', 'rewuu-feedback-forms-for-woocommerce' );
 				break;
 			default:
-				$reason = __( 'Rewuu did not accept the event', 'rewuu-feedback-forms' );
+				$reason = __( 'Rewuu did not accept the event', 'rewuu-feedback-forms-for-woocommerce' );
 				break;
 		}
 
 		return sprintf(
 			/* translators: 1: order ID, 2: HTTP status code, 3: reason. */
-			__( 'Order %1$d was not delivered (HTTP %2$d): %3$s.', 'rewuu-feedback-forms' ),
+			__( 'Order %1$d was not delivered (HTTP %2$d): %3$s.', 'rewuu-feedback-forms-for-woocommerce' ),
 			$order_id,
 			$code,
 			$reason
@@ -374,7 +374,7 @@ final class Rewuu_WC_Delivery {
 		wc_get_logger()->log(
 			'error' === $level ? 'error' : 'info',
 			$message,
-			array( 'source' => 'rewuu-feedback-forms' )
+			array( 'source' => 'rewuu-feedback-forms-for-woocommerce' )
 		);
 	}
 }

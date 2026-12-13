@@ -46,7 +46,7 @@ final class Rewuu_WC_Admin {
 
 		$content  = '<p>' . esc_html__(
 			'When an order reaches a status the store owner chooses, Rewuu Feedback Forms sends the order ID, its status, its created and modified times, up to 20 product IDs, the customer ID when the customer was signed in, and the billing email address or phone number to the Rewuu app address configured under WooCommerce → Settings → Rewuu. Billing names, street addresses and order notes are not sent. Rewuu handles that data under its privacy policy at https://rewuu.com/privacy.',
-			'rewuu-feedback-forms'
+			'rewuu-feedback-forms-for-woocommerce'
 		) . '</p>';
 
 		wp_add_privacy_policy_content( 'Rewuu Feedback Forms', wp_kses_post( $content ) );
@@ -70,14 +70,14 @@ final class Rewuu_WC_Admin {
 		$path  = isset( $parts['path'] ) ? $parts['path'] : '';
 
 		if ( empty( $parts['scheme'] ) || 'https' !== strtolower( $parts['scheme'] ) || '' === $host ) {
-			self::error( __( 'The Rewuu delivery URL must be a full HTTPS address.', 'rewuu-feedback-forms' ) );
+			self::error( __( 'The Rewuu delivery URL must be a full HTTPS address.', 'rewuu-feedback-forms-for-woocommerce' ) );
 			return '';
 		}
 
 		$is_rewuu = 'rewuu.com' === $host || '.rewuu.com' === substr( $host, -10 );
 
 		if ( $is_rewuu && 0 !== strpos( $path, '/api/incoming/forms/' ) ) {
-			self::error( __( 'A Rewuu delivery URL starts with https://rewuu.com/api/incoming/forms/.', 'rewuu-feedback-forms' ) );
+			self::error( __( 'A Rewuu delivery URL starts with https://rewuu.com/api/incoming/forms/.', 'rewuu-feedback-forms-for-woocommerce' ) );
 			return '';
 		}
 
@@ -111,7 +111,7 @@ final class Rewuu_WC_Admin {
 		}
 
 		if ( ! preg_match( '/^rwu_[A-Za-z0-9_\-]{8,}$/', $value ) ) {
-			self::error( __( 'The API key was not saved: a Rewuu API key starts with rwu_.', 'rewuu-feedback-forms' ) );
+			self::error( __( 'The API key was not saved: a Rewuu API key starts with rwu_.', 'rewuu-feedback-forms-for-woocommerce' ) );
 			return '';
 		}
 
@@ -152,13 +152,13 @@ final class Rewuu_WC_Admin {
 		$last   = get_option( 'rewuu_wc_last_delivery' );
 
 		echo '<tr valign="top"><th scope="row" class="titledesc">';
-		echo esc_html__( 'Connection test', 'rewuu-feedback-forms' );
+		echo esc_html__( 'Connection test', 'rewuu-feedback-forms-for-woocommerce' );
 		echo '</th><td class="forminp">';
 		echo '<a class="button" href="' . esc_url( $url ) . '">';
-		echo esc_html__( 'Send a test notification', 'rewuu-feedback-forms' );
+		echo esc_html__( 'Send a test notification', 'rewuu-feedback-forms-for-woocommerce' );
 		echo '</a>';
 		echo '<p class="description">';
-		echo esc_html__( 'Sends the notification WooCommerce sends when a webhook is saved, and checks the API key if one is saved. Save your changes first.', 'rewuu-feedback-forms' );
+		echo esc_html__( 'Sends the notification WooCommerce sends when a webhook is saved, and checks the API key if one is saved. Save your changes first.', 'rewuu-feedback-forms-for-woocommerce' );
 		echo '</p>';
 
 		if ( is_array( $result ) && ! empty( $result['lines'] ) && is_array( $result['lines'] ) ) {
@@ -180,9 +180,9 @@ final class Rewuu_WC_Admin {
 
 			$text = 0 === $code
 				/* translators: 1: order ID, 2: date and time. */
-				? sprintf( __( 'Last event: order %1$d, not delivered, %2$s.', 'rewuu-feedback-forms' ), $order, $when )
+				? sprintf( __( 'Last event: order %1$d, not delivered, %2$s.', 'rewuu-feedback-forms-for-woocommerce' ), $order, $when )
 				/* translators: 1: order ID, 2: HTTP status code, 3: date and time. */
-				: sprintf( __( 'Last event: order %1$d, HTTP %2$d, %3$s.', 'rewuu-feedback-forms' ), $order, $code, $when );
+				: sprintf( __( 'Last event: order %1$d, HTTP %2$d, %3$s.', 'rewuu-feedback-forms-for-woocommerce' ), $order, $code, $when );
 
 			echo '<p class="description" style="margin-top:8px;">' . esc_html( $text ) . '</p>';
 		}
@@ -198,8 +198,8 @@ final class Rewuu_WC_Admin {
 	public static function handle_test() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			wp_die(
-				esc_html__( 'You are not allowed to do that.', 'rewuu-feedback-forms' ),
-				esc_html__( 'Rewuu', 'rewuu-feedback-forms' ),
+				esc_html__( 'You are not allowed to do that.', 'rewuu-feedback-forms-for-woocommerce' ),
+				esc_html__( 'Rewuu', 'rewuu-feedback-forms-for-woocommerce' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -212,7 +212,7 @@ final class Rewuu_WC_Admin {
 		if ( '' === $connection['url'] ) {
 			$lines[] = array(
 				'ok'   => false,
-				'text' => __( 'No delivery URL is saved yet.', 'rewuu-feedback-forms' ),
+				'text' => __( 'No delivery URL is saved yet.', 'rewuu-feedback-forms-for-woocommerce' ),
 			);
 		} else {
 			$response = wp_remote_post(
@@ -231,7 +231,7 @@ final class Rewuu_WC_Admin {
 					'ok'   => false,
 					'text' => sprintf(
 						/* translators: %s: error message. */
-						__( 'The delivery URL could not be reached: %s', 'rewuu-feedback-forms' ),
+						__( 'The delivery URL could not be reached: %s', 'rewuu-feedback-forms-for-woocommerce' ),
 						$response->get_error_message()
 					),
 				);
@@ -240,10 +240,10 @@ final class Rewuu_WC_Admin {
 				$lines[] = array(
 					'ok'   => 200 === $code,
 					'text' => 200 === $code
-						? __( 'Delivery URL reached. Rewuu acknowledged the test notification.', 'rewuu-feedback-forms' )
+						? __( 'Delivery URL reached. Rewuu acknowledged the test notification.', 'rewuu-feedback-forms-for-woocommerce' )
 						: sprintf(
 							/* translators: %d: HTTP status code. */
-							__( 'The delivery URL answered with HTTP %d. Check that the address is complete and belongs to this store.', 'rewuu-feedback-forms' ),
+							__( 'The delivery URL answered with HTTP %d. Check that the address is complete and belongs to this store.', 'rewuu-feedback-forms-for-woocommerce' ),
 							$code
 						),
 				);
@@ -269,7 +269,7 @@ final class Rewuu_WC_Admin {
 					'ok'   => false,
 					'text' => sprintf(
 						/* translators: %s: error message. */
-						__( 'The API key could not be checked: %s', 'rewuu-feedback-forms' ),
+						__( 'The API key could not be checked: %s', 'rewuu-feedback-forms-for-woocommerce' ),
 						$response->get_error_message()
 					),
 				);
@@ -278,10 +278,10 @@ final class Rewuu_WC_Admin {
 				$lines[] = array(
 					'ok'   => 200 === $code,
 					'text' => 200 === $code
-						? __( 'API key accepted.', 'rewuu-feedback-forms' )
+						? __( 'API key accepted.', 'rewuu-feedback-forms-for-woocommerce' )
 						: sprintf(
 							/* translators: %d: HTTP status code. */
-							__( 'The API key was refused with HTTP %d. Make a new key in Rewuu and paste it again.', 'rewuu-feedback-forms' ),
+							__( 'The API key was refused with HTTP %d. Make a new key in Rewuu and paste it again.', 'rewuu-feedback-forms-for-woocommerce' ),
 							$code
 						),
 				);

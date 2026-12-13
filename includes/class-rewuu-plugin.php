@@ -91,7 +91,7 @@ final class Rewuu_WC_Plugin {
 		array_unshift(
 			$links,
 			'<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=rewuu' ) ) . '">' .
-			esc_html__( 'Settings', 'rewuu-feedback-forms' ) . '</a>'
+			esc_html__( 'Settings', 'rewuu-feedback-forms-for-woocommerce' ) . '</a>'
 		);
 
 		return $links;

@@ -10,7 +10,7 @@
  * Author URI:        https://rewuu.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       rewuu-feedback-forms
+ * Text Domain:       rewuu-feedback-forms-for-woocommerce-for-woocommerce
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.2
  * WC tested up to: 9.9
@@ -57,7 +57,7 @@ function rewuu_wc_missing_woocommerce_notice() {
 	echo '<div class="notice notice-error"><p>';
 	echo esc_html__(
 		'Rewuu Feedback Forms for WooCommerce needs WooCommerce to be installed and active.',
-		'rewuu-feedback-forms'
+		'rewuu-feedback-forms-for-woocommerce'
 	);
 	echo '</p></div>';
 }
