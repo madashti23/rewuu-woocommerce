@@ -20,6 +20,7 @@ final class Rewuu_WC_Admin {
 	public static function init() {
 		add_action( 'admin_post_rewuu_wc_test', array( __CLASS__, 'handle_test' ) );
 		add_action( 'woocommerce_admin_field_rewuu_test', array( __CLASS__, 'render_test_field' ) );
+		add_action( 'admin_init', array( __CLASS__, 'add_privacy_policy_content' ) );
 
 		add_filter( 'woocommerce_admin_settings_sanitize_option_rewuu_delivery_url', array( __CLASS__, 'sanitize_delivery_url' ) );
 		add_filter( 'woocommerce_admin_settings_sanitize_option_rewuu_signing_secret', array( __CLASS__, 'sanitize_secret' ) );
@@ -27,6 +28,28 @@ final class Rewuu_WC_Admin {
 		add_filter( 'woocommerce_admin_settings_sanitize_option_rewuu_statuses', array( __CLASS__, 'sanitize_statuses' ) );
 		add_filter( 'woocommerce_admin_settings_sanitize_option_rewuu_send_created', array( __CLASS__, 'sanitize_checkbox' ) );
 		add_filter( 'woocommerce_admin_settings_sanitize_option_rewuu_send_once', array( __CLASS__, 'sanitize_checkbox' ) );
+	}
+
+	/**
+	 * Adds the plugin's data-sharing note to WordPress's privacy policy guide.
+	 *
+	 * The plugin sends order facts to a service outside the store, so the
+	 * site's privacy policy needs to say so. WordPress shows this text under
+	 * Settings → Privacy → Policy guide.
+	 *
+	 * @return void
+	 */
+	public static function add_privacy_policy_content() {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+
+		$content  = '<p>' . esc_html__(
+			'When an order reaches a status the store owner chooses, Rewuu Feedback Forms sends the order ID, its status, its created and modified times, up to 20 product IDs, the customer ID when the customer was signed in, and the billing email address or phone number to the Rewuu app address configured under WooCommerce → Settings → Rewuu. Billing names, street addresses and order notes are not sent. Rewuu handles that data under its privacy policy at https://rewuu.com/privacy.',
+			'rewuu-feedback-forms'
+		) . '</p>';
+
+		wp_add_privacy_policy_content( 'Rewuu Feedback Forms', wp_kses_post( $content ) );
 	}
 
 	/**

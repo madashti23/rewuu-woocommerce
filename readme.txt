@@ -4,7 +4,8 @@ Tags: woocommerce, feedback, customer feedback, customer experience, order follo
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Requires Plugins: woocommerce
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +104,9 @@ It sends the order facts listed above to the delivery URL you create in your own
 
 == Changelog ==
 
+= 1.0.1 =
+* Deleting the plugin now also removes scheduled retries and the transients that record delivered events, so nothing is left behind in the database.
+
 = 1.0.0 =
 * First release.
 * Sends `order.updated` when an order enters a chosen status, and optionally `order.created`.
@@ -111,6 +115,9 @@ It sends the order facts listed above to the delivery URL you create in your own
 * Declares compatibility with WooCommerce's high-performance order storage.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Cleaner removal of the plugin's scheduled events and delivery records.
 
 = 1.0.0 =
 First release.

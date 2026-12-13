@@ -3,7 +3,7 @@
  * Plugin Name:       Rewuu Feedback Forms for WooCommerce
  * Plugin URI:        https://rewuu.com/docs/integrations/from-woocommerce
  * Description:       Requests an individual Rewuu feedback link when a WooCommerce order reaches a chosen status.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Rewuu
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'REWUU_WC_VERSION', '1.0.0' );
+define( 'REWUU_WC_VERSION', '1.0.1' );
 define( 'REWUU_WC_PLUGIN_FILE', __FILE__ );
 define( 'REWUU_WC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REWUU_WC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
