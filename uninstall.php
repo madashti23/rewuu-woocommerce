@@ -49,15 +49,15 @@ function rewuu_wc_uninstall_site() {
 }
 
 if ( is_multisite() ) {
-	$sites = get_sites(
+	$rewuu_wc_sites = get_sites(
 		array(
 			'fields' => 'ids',
 			'number' => 0,
 		)
 	);
 
-	foreach ( $sites as $site_id ) {
-		switch_to_blog( (int) $site_id );
+	foreach ( $rewuu_wc_sites as $rewuu_wc_site_id ) {
+		switch_to_blog( (int) $rewuu_wc_site_id );
 		rewuu_wc_uninstall_site();
 		restore_current_blog();
 	}

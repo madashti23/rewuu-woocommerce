@@ -46,22 +46,6 @@ function rewuu_wc_declare_compatibility() {
 add_action( 'before_woocommerce_init', 'rewuu_wc_declare_compatibility' );
 
 /**
- * Loads translations.
- *
- * WordPress.org loads them automatically; this keeps installs from a ZIP working too.
- *
- * @return void
- */
-function rewuu_wc_load_textdomain() {
-	load_plugin_textdomain(
-		'rewuu-feedback-forms',
-		false,
-		dirname( plugin_basename( REWUU_WC_PLUGIN_FILE ) ) . '/languages'
-	);
-}
-add_action( 'init', 'rewuu_wc_load_textdomain' );
-
-/**
  * Explains that WooCommerce is required when it is missing.
  *
  * @return void
