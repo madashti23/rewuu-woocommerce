@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,10 @@ It sends the order facts listed above to the delivery URL you create in your own
 
 == Changelog ==
 
+= 1.0.2 =
+* Removed the WordPress.org directory icon files from the plugin package.
+* Corrected the Text Domain header to match the assigned slug.
+
 = 1.0.1 =
 * Deleting the plugin now also removes scheduled retries and the transients that record delivered events, so nothing is left behind in the database.
 
@@ -115,6 +119,9 @@ It sends the order facts listed above to the delivery URL you create in your own
 * Declares compatibility with WooCommerce's high-performance order storage.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Removed directory icon files from the plugin package.
 
 = 1.0.1 =
 Cleaner removal of the plugin's scheduled events and delivery records.

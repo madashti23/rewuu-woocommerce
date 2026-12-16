@@ -20,6 +20,8 @@ ZIP="dist/rewuu-feedback-forms-${VERSION}.zip"
 rm -rf dist
 mkdir -p "${STAGE}"
 
+# The top-level assets/ directory holds WordPress.org directory icons and is
+# excluded from the plugin ZIP; it belongs in the SVN /assets folder after approval.
 rsync -a \
   --exclude '.git' \
   --exclude '.github' \
@@ -29,6 +31,7 @@ rsync -a \
   --exclude 'bin' \
   --exclude 'dist' \
   --exclude 'README.md' \
+  --exclude '/assets' \
   ./ "${STAGE}/"
 
 (
